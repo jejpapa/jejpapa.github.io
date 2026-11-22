@@ -33,90 +33,98 @@
   <button type="button" data-set-lang="en">English</button>
 </div>
 <div data-lang="ko">
-
     <h1>개인정보처리방침</h1>
     <p class="updated">앱 이름: 스마트 문서 스캐너 (Smart Scan AI) — 문서·영수증 스캐너 + OCR 문자 인식<br />
-    시행일: 2026-06-20 · 최종 업데이트: 2026-06-20</p>
+    시행일: 2026-06-20 · 최종 업데이트: 2026-11-22</p>
 
     <p>
         스마트 문서 스캐너(Smart Scan AI, 이하 "본 앱")는 이용자의 개인정보를
         소중히 여기며 관련 법령을 준수합니다. 본 개인정보처리방침은 본 앱이 어떤
-        정보를 어떻게 처리하는지를 설명합니다. <strong>본 앱은 광고 식별자를
-        제외한 어떠한 개인정보도 수집·전송하지 않으며, 스캔한 문서와 인식한
-        텍스트는 모두 이용자의 기기 안에만 저장됩니다.</strong>
+        정보를 어떻게 처리하는지를 설명합니다. <strong>스캔한 문서와 인식한 텍스트는 기기에서 처리·저장됩니다.</strong>
+        이용자가 선택한 내보내기 및 공유 방식과 Google SDK가 처리하는 데이터는 아래에 설명합니다.
     </p>
 
     <h2>1. 수집 및 처리하는 정보</h2>
     <ul>
         <li>
             <strong>카메라 영상 및 스캔 이미지</strong>: 문서·영수증을 스캔하기 위한
-            용도로만 카메라를 사용합니다. 촬영된 페이지 이미지는
-            <strong>이용자의 기기 내부 앱 전용 저장소(app-internal storage)에만
-            저장</strong>되며, 외부로 수집·전송되지 않습니다.
+            용도로 카메라를 사용합니다. 갤러리에서 페이지 이미지를 가져올 수도 있습니다.
+            촬영하거나 가져온 페이지 이미지는 기기 내부 앱 전용 저장소에 저장합니다.
+            이미지가 포함된 PDF를 내보내거나 공유할 수 있습니다(2절).
         </li>
         <li>
             <strong>인식된 텍스트(OCR 결과)</strong>: 스캔한 이미지에서 추출한 텍스트는
-            <strong>이용자의 기기 내부 데이터베이스(Room)에만 저장</strong>되며,
-            외부로 수집·전송되지 않습니다.
+            기기 내부 임시 문서 또는 문서 데이터베이스에 저장합니다. 이용자가 텍스트를
+            공유하거나 시스템 클립보드에 복사할 수 있습니다(2절).
         </li>
         <li>
-            <strong>광고 식별자(Advertising ID)</strong>: 광고 제공을 위해 Google
-            AdMob이 광고 식별자 등 표준 광고 데이터를 수집·이용할 수 있습니다.
-            이는 본 앱이 수집·공유하는 유일한 식별 데이터입니다.
+            <strong>광고 및 진단 데이터</strong>: Google AdMob 및 ML Kit SDK가 처리하는
+            데이터는 3절과 5절에 설명합니다.
         </li>
     </ul>
-    <p>
-        본 앱은 로그인을 사용하지 않으므로 이름·이메일·전화번호 등 개인을 직접
-        식별할 수 있는 정보는 일절 수집하지 않습니다.
-    </p>
 
-    <h2>2. 데이터 저장 위치 — 기기 내부에만 저장</h2>
+    <h2>2. 기기 저장, 내보내기 및 공유</h2>
     <p>
-        본 앱이 생성하는 모든 스캔 이미지와 인식된 텍스트는
-        <strong>오직 이용자의 기기 내부에만 저장</strong>됩니다. 개발자가 운영하는
-        서버나 외부 클라우드로 <strong>전송되지 않습니다</strong>.
-        이용자가 직접 PDF/TXT로 내보내거나 공유하기 기능을 사용하는 경우에 한해,
-        이용자가 시스템 파일 선택기(SAF) 또는 공유 시트를 통해 직접 선택한
-        위치·앱(메일, 메신저, 저장소 등)으로만 파일이 저장·전달됩니다. 이 과정은
-        전적으로 이용자의 조작과 선택에 따라 이루어집니다.
+        앱은 스캔 이미지와 인식된 텍스트를 개발자 서버나 외부 클라우드로 자동 전송하지
+        않습니다. 앱 안의 스캔 데이터(문서 데이터베이스·페이지 이미지·임시 문서)는
+        Android 클라우드 백업과 기기 이전에서 제외되며, 앱 설정만 포함됩니다.
+    </p>
+    <p>
+        PDF/TXT 내보내기 시 Android 10 이상에서는 공개 다운로드의 SmartScan 폴더에
+        먼저 저장을 시도합니다. 이 저장이 실패하거나 Android 8~9를 사용하는 경우에는
+        앱 전용 외부 다운로드 폴더에 저장을 시도합니다. 실제 저장 위치에 따른 앱 삭제
+        후 보존 여부는 7절에 설명합니다.
+    </p>
+    <p>
+        이용자가 공유를 선택하면 PDF/TXT 파일 또는 인식된 텍스트 본문이 공유 화면에서
+        선택한 앱(메일·메신저·클라우드 저장소 등)에 전달됩니다. 텍스트 본문은 별도 파일
+        없이 공유할 수 있습니다. 복사를 선택하면 텍스트가 시스템 클립보드에 들어갑니다.
+        공유되거나 붙여넣은 데이터는 대상 앱의 설정과 처리 방식에 따라 전송되거나 보관될
+        수 있습니다.
     </p>
 
     <h2>3. 온디바이스(오프라인) 텍스트 인식</h2>
     <p>
         문자 인식(OCR)은 Google ML Kit의 한국어·라틴 문자 인식 모델을 이용한
         <strong>온디바이스(기기 내) 처리</strong>로 수행됩니다. 인식 과정은
-        오프라인에서 동작하며, 스캔 이미지가 인식을 위해 외부 서버로 업로드되지
-        않습니다.
+        오프라인에서 동작하며, 스캔 이미지나 인식 결과를 Google 서버로 보내지 않습니다.
+        ML Kit는 진단과 사용 분석을 위해 기기·앱 정보, 설치별 식별자, 처리 시간,
+        이미지 형식·해상도, 입력·출력 크기, 이벤트 및 오류 코드 등을 Google에 전송할 수
+        있습니다. <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit 데이터 공개 안내</a>에서 자세한 내용을 확인할 수 있습니다.
     </p>
 
     <h2>4. 로그인, 계정 및 개발자 서버</h2>
     <p>
-        본 앱은 <strong>로그인이나 회원가입을 요구하지 않으며</strong>, 이름·이메일·
-        전화번호 등 개인을 식별할 수 있는 정보를 수집하지 않습니다. 또한 개발자는
-        이용자 데이터를 저장·처리하는 별도의 <strong>서버를 운영하지 않습니다</strong>.
+        본 앱은 로그인이나 회원가입을 요구하지 않습니다. 문서에 포함된 이름·연락처
+        등의 내용은 다른 문서 내용과 같은 방식으로 기기에서 처리합니다. 개발자는 스캔
+        데이터를 수집·저장하는 서버를 운영하지 않습니다.
     </p>
 
     <h2>5. 광고 (Google AdMob)</h2>
     <p>
-        본 앱은 무료 제공을 위해 Google AdMob 광고(배너 및 전면 광고)를 표시합니다.
-        AdMob은 맞춤형 광고 제공을 위해 광고 식별자 등의 데이터를 수집·이용할 수
-        있습니다. 자세한 내용은 Google의
+        본 앱은 무료 제공을 위해 Google AdMob 광고(배너·전면·보상형)를 표시합니다.
+        Google Mobile Ads SDK는 광고 제공, 분석 및 부정 사용 방지를 위해 IP 주소,
+        앱·광고 상호작용, 진단 정보, 광고 ID 등 기기·계정 식별자를 수집·공유할 수
+        있습니다. 앱의 광고 개인정보 선택 메뉴는 Google 동의 도구가 요구하는 경우 표시됩니다.
+        자세한 내용은 Google의
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
             개인정보처리방침</a> 및
-        <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">
+        <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener">
             AdMob 데이터 정책</a>을 참고하시기 바랍니다.
     </p>
 
     <h2>6. 권한 안내</h2>
     <ul>
         <li><strong>카메라</strong>: 문서·영수증 스캔(촬영)에만 사용됩니다.</li>
-        <li><strong>인터넷 / 네트워크 상태</strong>: 광고 표시에만 사용됩니다.</li>
+        <li><strong>인터넷 / 네트워크 상태</strong>: 광고·동의 처리, SDK 진단 및 Google Play 업데이트·리뷰 연동 등에 사용됩니다.</li>
     </ul>
 
     <h2>7. 데이터 삭제</h2>
     <p>
-        앱 내에서 저장된 문서를 삭제하면 해당 텍스트와 페이지 이미지가 기기에서
-        삭제됩니다. 앱을 삭제(제거)하면 앱이 저장한 모든 데이터가 함께 삭제됩니다.
+        앱 내에서 저장된 문서를 삭제하면 앱 기록의 텍스트와 페이지 이미지가 삭제됩니다.
+        앱을 삭제하면 앱 내부 데이터와 앱 전용 외부 폴더에 저장한 PDF/TXT 파일이 삭제됩니다.
+        공개 다운로드의 SmartScan 폴더에 저장한 파일은 앱을 삭제해도 남습니다.
+        공유로 만들어진 다른 앱의 사본은 해당 앱에서 관리할 수 있습니다.
     </p>
 
     <h2>8. 아동의 개인정보</h2>
@@ -140,85 +148,102 @@
 <div data-lang="en">
     <h1>Privacy Policy</h1>
     <p class="updated">App: Smart Scan AI — document &amp; receipt scanner with OCR text recognition<br />
-    Effective: 2026-06-20 · Last updated: 2026-06-20</p>
+    Effective: 2026-06-20 · Last updated: 2026-11-22</p>
 
     <p>
         Smart Scan AI (the "App") values your privacy and complies with applicable law. This
         privacy policy explains what information the App handles and how.
-        <strong>Apart from the advertising identifier, the App collects and transmits no
-        personal information, and the documents you scan and the text it recognizes are stored
-        only inside your device.</strong>
+        <strong>The documents you scan and the text the App recognizes are processed and stored
+        on your device.</strong> The export and sharing options you choose, and the data
+        processed by Google SDKs, are described below.
     </p>
 
     <h2>1. Information collected and processed</h2>
     <ul>
         <li>
-            <strong>Camera images and scans</strong>: the camera is used solely to scan
-            documents and receipts. Captured page images are
-            <strong>stored only in app-internal storage on your device</strong> and are never
-            collected or transmitted externally.
+            <strong>Camera images and scans</strong>: the camera is used to scan documents and
+            receipts. You can also import page images from your gallery. Captured or imported
+            page images are stored in the App's private internal storage on your device. You can
+            export or share a PDF that contains these images (Section 2).
         </li>
         <li>
             <strong>Recognized text (OCR results)</strong>: text extracted from a scanned image
-            is <strong>stored only in a database (Room) inside your device</strong> and is never
-            collected or transmitted externally.
+            is stored in a temporary document or the document database on your device. You can
+            share the text or copy it to the system clipboard (Section 2).
         </li>
         <li>
-            <strong>Advertising ID</strong>: to serve ads, Google AdMob may collect and use
-            standard advertising data such as the advertising identifier. This is the only
-            identifying data the App collects or shares.
+            <strong>Advertising and diagnostic data</strong>: data processed by the Google AdMob
+            and ML Kit SDKs is described in Sections 3 and 5.
         </li>
     </ul>
-    <p>
-        The App has no login, so it never collects information that directly identifies you,
-        such as your name, email or phone number.
-    </p>
 
-    <h2>2. Where data is stored — on your device only</h2>
+    <h2>2. On-device storage, export and sharing</h2>
     <p>
-        Every scanned image and every piece of recognized text the App produces is
-        <strong>stored only inside your device</strong>. It is <strong>never transmitted</strong>
-        to a server run by the developer or to any external cloud. Only when you yourself export
-        to PDF/TXT or use the share feature is a file saved or sent — and then only to the
-        location or app (mail, messenger, storage, etc.) you pick through the system file picker
-        (SAF) or share sheet. That process happens entirely under your control.
+        The App does not automatically send scanned images or recognized text to a developer
+        server or any external cloud. Scan data inside the App (the document database, page
+        images and temporary documents) is excluded from Android cloud backup and device
+        transfer; only app settings are included.
+    </p>
+    <p>
+        When you export a PDF/TXT file on Android 10 or later, the App first tries to save it to
+        the SmartScan folder in the public Downloads. If that fails, or on Android 8–9, the App
+        tries to save it to its own app-specific external Downloads folder. Whether a file
+        remains after you uninstall the App depends on where it was saved, as described in
+        Section 7.
+    </p>
+    <p>
+        When you choose to share, the PDF/TXT file or the recognized text itself is passed to the
+        app you pick on the share screen (mail, messenger, cloud storage, etc.). Text can be
+        shared without creating a file. When you choose copy, the text is placed on the system
+        clipboard. Shared or pasted data may be transmitted or kept according to the settings and
+        practices of the receiving app.
     </p>
 
     <h2>3. On-device (offline) text recognition</h2>
     <p>
         Text recognition (OCR) runs <strong>on the device</strong> using Google ML Kit's Korean
-        and Latin script recognition models. Recognition works offline, and scanned images are
-        never uploaded to an external server for recognition.
+        and Latin script recognition models. Recognition works offline, and scanned images and
+        recognition results are not sent to Google servers. For diagnostics and usage analytics,
+        ML Kit may send Google device and app information, a per-installation identifier,
+        processing times, image format and resolution, input and output sizes, and event and
+        error codes. See the
+        <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>
+        for details.
     </p>
 
     <h2>4. Login, accounts and developer servers</h2>
     <p>
-        The App <strong>requires no login or sign-up</strong> and collects no information that
-        identifies you, such as your name, email or phone number. The developer also
-        <strong>operates no server</strong> that stores or processes user data.
+        The App requires no login or sign-up. Names, contact details and other content that
+        appear in your documents are processed on the device in the same way as any other
+        document content. The developer operates no server that collects or stores scan data.
     </p>
 
     <h2>5. Advertising (Google AdMob)</h2>
     <p>
-        To stay free, the App displays Google AdMob ads (banner and interstitial). AdMob may
-        collect and use data such as the advertising identifier in order to serve personalized
-        ads. For details see Google's
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy
-        Policy</a> and
-        <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">
-        AdMob data policy</a>.
+        To stay free, the App shows Google AdMob ads (banner, interstitial and rewarded). The
+        Google Mobile Ads SDK may collect and share IP addresses, app and ad interactions,
+        diagnostic information, and device or account identifiers such as the advertising ID for
+        ad delivery, analytics, and fraud prevention. The App's ad privacy options menu appears
+        when Google's consent tool requires it. For details, see Google's
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
+            Privacy Policy</a> and the
+        <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener">
+            AdMob data disclosure</a>.
     </p>
 
     <h2>6. Permissions</h2>
     <ul>
         <li><strong>Camera</strong>: used only to scan (photograph) documents and receipts.</li>
-        <li><strong>Internet / network state</strong>: used only to display ads.</li>
+        <li><strong>Internet / network state</strong>: used for ads and consent handling, SDK diagnostics, and Google Play update and review features.</li>
     </ul>
 
     <h2>7. Deleting data</h2>
     <p>
-        Deleting a saved document inside the App removes its text and page images from the
-        device. Uninstalling the App deletes all of the data it stored.
+        Deleting a saved document in the App deletes its text and page images from the App's
+        records. Uninstalling the App deletes its internal data and any PDF/TXT files saved to
+        its app-specific external folder. Files saved to the SmartScan folder in the public
+        Downloads remain after the App is uninstalled. Copies created in other apps through
+        sharing can be managed in those apps.
     </p>
 
     <h2>8. Children's privacy</h2>
@@ -227,9 +252,9 @@
         information from children.
     </p>
 
-    <h2>9. Changes to this policy</h2>
+    <h2>9. Changes to this privacy policy</h2>
     <p>
-        This policy may be amended as law or the service changes, and any change will be
+        This policy may be revised as law or the service changes, and any change will be
         announced on this page.
     </p>
 

@@ -21,63 +21,74 @@ h1{font-size:1.6em}h2{font-size:1.2em;margin-top:1.6em;color:#1452A8}
   <button type="button" data-set-lang="en">English</button>
 </div>
 <div data-lang="ko">
-
 <h1>개인정보처리방침 — 에센영어 (English Essential)</h1>
-<p class="muted">최종 업데이트: 2026-06-20 · 문의: <a href="mailto:hscho7908@gmail.com">hscho7908@gmail.com</a></p>
-<p>에센영어(이하 "앱")는 이용자의 개인정보를 존중합니다. 본 앱은 <b>서버가 없으며(서버리스)</b>, 학습 기록은 전부 이용자의 기기 내부에만 저장됩니다.</p>
-<h2>1. 앱이 수집하는 정보</h2>
+<p class="muted">최종 업데이트: 2026-11-22 · 문의: <a href="mailto:hscho7908@gmail.com">hscho7908@gmail.com</a></p>
+<p>에센영어(이하 "앱")는 이용자의 개인정보를 존중합니다. 본 앱은 <b>개발자가 운영하는 서버가 없으며(서버리스)</b>, 회원가입·로그인이 없습니다. 학습 기록은 이용자의 기기에 저장됩니다. Android 시스템 백업, 음성 인식, Google 서비스(AdMob·Firebase)와 콘텐츠 제공처로 전달되는 정보는 아래에 설명합니다.</p>
+<h2>1. 기기에 저장되는 정보와 시스템 백업</h2>
 <ul>
-<li>앱 자체는 이름·이메일 등 개인정보를 수집하거나 외부로 전송하지 않습니다.</li>
-<li>모든 학습 데이터(진도, 단어, 발음 시도, 통계, 젬 등)는 기기 로컬 저장소(sqflite)에만 저장되며 외부로 전송되지 않습니다.</li>
+<li>앱 자체는 이름·이메일 등 개인정보를 묻지 않습니다.</li>
+<li>학습 데이터(진도, 단어, 발음 시도, 통계, 젬 등)는 기기의 앱 전용 저장소와 데이터베이스(sqflite)에 저장됩니다. 앱은 이 기록을 개발자 서버로 보내지 않습니다.</li>
+<li>Android 설정과 기기 환경에 따라 학습 데이터와 설정은 Android 시스템 클라우드 백업 및 기기 이전에 포함될 수 있습니다. 내려받은 오디오북 파일은 백업과 이전 대상에서 제외합니다.</li>
 </ul>
-<h2>2. 제3자 서비스</h2>
+<h2>2. 음성 인식과 음성 합성</h2>
 <ul>
-<li><b>Google AdMob(광고)</b>: 앱은 광고를 표시하기 위해 Google AdMob을 사용합니다. AdMob은 광고 제공·측정을 위해 광고 식별자(Advertising ID) 및 기기 정보를 수집·제3자(Google)와 공유할 수 있습니다. 자세한 내용은 Google 광고정책 및 개인정보처리방침을 따릅니다.</li>
-<li><b>콘텐츠 다운로드</b>: 원서/오디오북 검색·다운로드 시 Project Gutenberg(Gutendex), LibriVox, archive.org 등 공개 서비스에 네트워크 요청을 보냅니다. 이 과정에서 개인정보는 전송되지 않습니다.</li>
-<li><b>온디바이스 AI</b>: 음성 인식·발음 처리는 기기 내장 기능(Android)을 사용하며 기기 내에서 처리됩니다.</li>
-<li><b>Firebase Crashlytics(크래시 리포팅)</b>: 앱이 비정상 종료되면 안정성 개선을 위해 오류 스택 추적, 기기 모델·OS 버전·앱 버전, 크래시 시각이 Google로 전송됩니다. 학습 내용이나 녹음은 포함되지 않습니다.</li>
-<li><b>Firebase Analytics(사용 분석)</b>: 어떤 기능이 쓰이는지 파악하기 위한 익명 사용 통계를 수집하며, 이 과정에서 광고 식별자(Advertising ID)가 사용될 수 있습니다. <b>EEA·영국·스위스 이용자의 경우 동의(UMP) 확인이 끝나기 전에는 수집이 비활성화</b>되며, 동의 요건이 충족된 뒤에만 켜집니다.</li>
+<li>발음 따라하기와 표현 챌린지에서는 마이크 음성을 기기의 Android 음성 인식 서비스에 전달합니다. 기기와 선택된 인식 서비스에 따라 서비스 제공자(예: Google)가 서버에서 음성을 처리할 수 있습니다. 앱은 녹음을 개발자 서버로 보내지 않습니다.</li>
+<li>문장 읽어 주기는 기기의 Android 음성 합성(TTS) 엔진을 사용하며, 읽을 문장이 엔진에 전달됩니다. 엔진과 음성 설정에 따라 엔진이 네트워크를 사용할 수 있습니다.</li>
 </ul>
-<h2>3. 권한</h2>
+<h2>3. 제3자 서비스</h2>
+<ul>
+<li><b>Google AdMob(광고)</b>: 앱은 배너·전면 광고를 표시하며, 이용자가 선택해 보상형 광고를 끝까지 보면 7일간 전면광고 제거 혜택을 받습니다(젬으로 전면광고 제거 기간을 받을 수도 있습니다). Google Mobile Ads SDK는 광고 제공·측정, 분석 및 부정 사용 방지를 위해 IP 주소(IP 기반 대략적 위치 포함), 앱·광고 상호작용, 성능 및 진단 정보, 광고 ID 등 기기·계정 관련 식별자를 수집·공유할 수 있습니다. 앱은 시작할 때 Google 동의 요건(UMP)을 확인하고, 필요한 경우 동의 메시지를 표시하며 광고 요청이 허용된 뒤에만 광고 SDK를 시작합니다. 자세한 내용은 <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads 데이터 공개 안내</a>와 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>을 따릅니다.</li>
+<li><b>Firebase Crashlytics(오류 보고)</b>: 출시 앱은 안정성 개선을 위해 크래시와 처리된 오류, 기기 모델·OS 버전·앱 버전 등 기기·앱 정보, 오류 메시지·스택 추적과 관련 로그를 Google로 보낼 수 있습니다. 앱은 학습 원문이나 녹음을 따로 올리지 않지만, 오류 메시지와 로그에 사용 중이던 기능과 관련된 값이 포함될 수 있습니다. Crashlytics는 광고 동의 여부와 별도로 동작합니다.</li>
+<li><b>Firebase Analytics(사용 분석)</b>: 기능 사용, 퀴즈 결과, 출석·젬, 학습 세션, 오디오북 등 콘텐츠 식별자, 광고 보상 같은 이벤트와 관련 값을 Google로 보낼 수 있으며, 광고 ID 등 식별자가 사용될 수 있습니다. 앱은 시작할 때 Analytics 수집을 끈 상태로 두고, 동의 확인(UMP) 결과 광고 요청이 허용된 뒤에만 출시 앱에서 수집을 켭니다.</li>
+<li><b>원서·오디오북</b>: 원서·오디오북을 검색하거나 읽고 들을 때 검색어 또는 콘텐츠 요청이 Gutendex, Project Gutenberg, LibriVox 및 오디오 파일 제공처(예: Internet Archive)로 전달되며, 요청을 받는 서비스에는 접속 IP 등 통신 정보가 전달됩니다.</li>
+<li><b>Google Play</b>: 업데이트 확인과 앱 평가 요청은 Google Play 기능으로 하며 Google이 처리합니다.</li>
+</ul>
+<h2>4. 권한</h2>
 <ul>
 <li>마이크(RECORD_AUDIO): 발음 따라하기·표현 챌린지의 음성 인식에만 사용됩니다.</li>
-<li>인터넷(INTERNET): 광고 및 원서/오디오북 다운로드에 사용됩니다.</li>
+<li>인터넷(INTERNET): 광고·동의 처리, Firebase, 원서/오디오북 검색·다운로드·재생, Google Play 업데이트·평가에 사용됩니다.</li>
 </ul>
-<h2>4. 아동 개인정보</h2>
+<h2>5. 아동 개인정보</h2>
 <p>본 앱의 이용 대상 연령은 만 13세 이상이며, 광고 콘텐츠 등급은 청소년 이용가(T)로 제한됩니다. 13세 미만 아동의 개인정보를 고의로 수집하지 않습니다.</p>
-<h2>5. 데이터 보관 및 삭제</h2>
-<p>모든 학습 데이터는 기기에만 저장되므로, 앱을 삭제하면 관련 데이터도 함께 삭제됩니다.</p>
-<h2>6. 문의</h2>
+<h2>6. 데이터 보관 및 삭제</h2>
+<p>앱을 삭제하면 기기의 앱 전용 데이터가 삭제됩니다. 시스템 백업에 포함된 데이터는 Android 및 백업 서비스 설정에 따라 재설치하거나 새 기기를 설정할 때 복원될 수 있습니다. 백업본은 시스템 또는 백업 서비스 설정에서 관리할 수 있습니다. Google이 처리하는 데이터는 Google의 정책에 따라 보관됩니다.</p>
+<h2>7. 문의</h2>
 <p>개인정보 관련 문의: <a href="mailto:hscho7908@gmail.com">hscho7908@gmail.com</a></p>
 </div>
 
 <div data-lang="en">
 <h1>Privacy Policy — English Essential</h1>
-<p class="muted">Last updated: 2026-06-20 · Contact: <a href="mailto:hscho7908@gmail.com">hscho7908@gmail.com</a></p>
-<p>English Essential (the "App") respects your privacy. The App is <b>serverless</b> — it has no backend of ours — and all learning records are stored only inside your device.</p>
-<h2>1. Information the App collects</h2>
+<p class="muted">Last updated: 2026-11-22 · Contact: <a href="mailto:hscho7908@gmail.com">hscho7908@gmail.com</a></p>
+<p>English Essential (the "App") respects your privacy. The App is <b>serverless</b> — the developer operates no server — and has no sign-up or login. Learning records are stored on your device. Android system backup, speech recognition, and the information passed to Google services (AdMob, Firebase) and content providers are described below.</p>
+<h2>1. Data stored on your device and system backup</h2>
 <ul>
-<li>The App itself does not collect personal information such as your name or email, and does not transmit any externally.</li>
-<li>All learning data (progress, words, pronunciation attempts, statistics, gems, etc.) is stored only in local device storage (sqflite) and is never transmitted externally.</li>
+<li>The App itself does not ask for personal information such as your name or email.</li>
+<li>Learning data (progress, words, pronunciation attempts, statistics, gems, etc.) is stored in the App's private storage and database (sqflite) on your device. The App does not send these records to any developer server.</li>
+<li>Depending on your Android settings and device, learning data and settings may be included in Android cloud backup and device transfer. Downloaded audiobook files are excluded from backup and transfer.</li>
 </ul>
-<h2>2. Third-party services</h2>
+<h2>2. Speech recognition and text-to-speech</h2>
 <ul>
-<li><b>Google AdMob (ads)</b>: the App uses Google AdMob to display ads. AdMob may collect the Advertising ID and device information and share it with a third party (Google) in order to serve and measure ads. Details follow Google's advertising policies and privacy policy.</li>
-<li><b>Content download</b>: when you search for or download books and audiobooks, network requests are made to public services such as Project Gutenberg (Gutendex), LibriVox and archive.org. No personal information is sent in the process.</li>
-<li><b>On-device AI</b>: speech recognition and pronunciation processing use the device's built-in capabilities (Android) and are handled on the device.</li>
-<li><b>Firebase Crashlytics (crash reporting)</b>: if the App crashes, the error stack trace, device model, OS version, app version and crash time are sent to Google to improve stability. No learning content or recordings are included.</li>
-<li><b>Firebase Analytics (usage analytics)</b>: anonymous usage statistics are collected to understand which features are used, and the Advertising ID may be used in that process. <b>For users in the EEA, the UK and Switzerland, collection stays disabled until consent (UMP) has been resolved</b>, and is enabled only once the consent requirements are met.</li>
+<li>For pronunciation practice and expression challenges, microphone audio is passed to Android's speech recognition service on your device. Depending on the device and the selected recognition service, the service provider (for example, Google) may process that audio on its servers. The App does not send recordings to any developer server.</li>
+<li>Read-aloud uses the device's Android text-to-speech (TTS) engine, and the text to be read is passed to that engine, which may use the network depending on the engine and voice settings.</li>
 </ul>
-<h2>3. Permissions</h2>
+<h2>3. Third-party services</h2>
+<ul>
+<li><b>Google AdMob (ads)</b>: the App shows banner and interstitial ads. If you choose to watch a rewarded ad to the end, interstitial ads are removed for seven days (ad-free periods can also be obtained with gems). The Google Mobile Ads SDK may collect and share IP addresses (which can indicate approximate location), app and ad interactions, performance and diagnostic information, and device or account identifiers such as the advertising ID for ad delivery, measurement, analytics, and fraud prevention. At startup the App checks Google's consent requirements (UMP), shows a consent message when required, and starts the ads SDK only after ad requests are permitted. See the <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads data disclosure</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li><b>Firebase Crashlytics (error reporting)</b>: to improve stability, the release app may send Google crash and handled-error reports, device and app information such as device model, OS version and app version, error messages, stack traces, and related logs. The App does not separately upload learning text or recordings, but error messages and logs may include values related to the feature in use. Crashlytics operates independently of ad consent.</li>
+<li><b>Firebase Analytics (usage analytics)</b>: the App may send Google events and related values such as feature usage, quiz results, check-ins and gems, study sessions, content identifiers such as audiobook IDs, and ad rewards, and identifiers such as the advertising ID may be used. Analytics collection is turned off at startup and is enabled in the release app only after the consent check (UMP) permits ad requests.</li>
+<li><b>Books and audiobooks</b>: searching for, reading, or listening to books and audiobooks sends search terms or content requests to Gutendex, Project Gutenberg, LibriVox, and audio hosts such as the Internet Archive, which receive connection information such as your IP address.</li>
+<li><b>Google Play</b>: update checks and review prompts use Google Play features and are processed by Google.</li>
+</ul>
+<h2>4. Permissions</h2>
 <ul>
 <li>Microphone (RECORD_AUDIO): used only for speech recognition in pronunciation practice and expression challenges.</li>
-<li>Internet (INTERNET): used for ads and for downloading books and audiobooks.</li>
+<li>Internet (INTERNET): used for ads and consent handling, Firebase, searching, downloading and playing books and audiobooks, and Google Play updates and reviews.</li>
 </ul>
-<h2>4. Children's privacy</h2>
+<h2>5. Children's privacy</h2>
 <p>The App is intended for users aged 13 and over, and its ad content rating is limited to Teen (T). It does not knowingly collect personal information from children under 13.</p>
-<h2>5. Data retention and deletion</h2>
-<p>All learning data is stored on your device only, so deleting the App deletes the related data with it.</p>
-<h2>6. Contact</h2>
+<h2>6. Data retention and deletion</h2>
+<p>Uninstalling removes the App's private data from the device. Data included in a system backup may be restored when you reinstall the App or set up a new device, depending on Android and backup service settings. You can manage backups in those settings. Data processed by Google is retained under Google's policies.</p>
+<h2>7. Contact</h2>
 <p>Privacy inquiries: <a href="mailto:hscho7908@gmail.com">hscho7908@gmail.com</a></p>
 </div>
 
