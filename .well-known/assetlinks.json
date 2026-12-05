@@ -1,0 +1,38 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.co.ciesoft.midmath",
+      "sha256_cert_fingerprints": [
+        "CD:79:9B:35:BF:A7:FE:A8:12:7C:D8:56:9F:18:C9:D9:48:0D:32:A6:B1:78:8C:C4:0E:9F:34:D7:E2:18:A7:5F"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.co.ciesoft.highmath",
+      "sha256_cert_fingerprints": [
+        "AF:85:84:A4:E5:70:50:28:9F:6E:12:0E:56:BC:63:4A:E1:D3:9C:38:4C:37:1D:EB:14:5D:D9:E9:39:09:AD:28"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.co.ciesoft.elemath",
+      "sha256_cert_fingerprints": [
+        "0E:1C:CC:F2:8B:2C:C7:ED:D7:55:C3:ED:6E:9C:34:B4:78:49:1A:7D:68:90:3F:6D:14:66:59:F6:F6:4E:B0:58"
+      ]
+    }
+  }
+]
